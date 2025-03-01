@@ -1,0 +1,8 @@
+docker stop mysql-container articlediscover usermanagement
+docker rm mysql-container articlediscover usermanagement
+docker network rm my_network
+docker network create my_network
+docker run -d --name mysql-container --network my_network -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 mysql
+docker run -d --name usermanagement --network my_network -p 8091:8091 usermanagement_image
+docker run -d --name articlediscover --network my_network -p 8090:8090 articlediscover_image
+
